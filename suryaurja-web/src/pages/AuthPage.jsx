@@ -102,7 +102,7 @@ export default function AuthPage({ selectedPlant, onSelectPlant, showToast }) {
                     <div style={{ fontWeight: 700, fontSize: 14 }}>Project API Key (VITE_API_KEY)</div>
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 12, lineHeight: 1.6 }}>
-                    This key is loaded from <code style={{ background: 'rgba(255,255,255,0.06)', padding: '1px 6px', borderRadius: 4 }}>.env</code> at build time.
+                    This key is loaded from <code style={{ background: 'var(--rule)', padding: '1px 6px', borderRadius: 4 }}>.env</code> at build time.
                     It is available as a fallback for AI and other service calls.
                 </div>
                 <div className="location-coords" style={{ wordBreak: 'break-all' }}>
@@ -119,8 +119,8 @@ export default function AuthPage({ selectedPlant, onSelectPlant, showToast }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {PLANTS.map(p => (
                         <div key={p.id} className="api-feed" style={{
-                            border: p.id === selectedPlant.id ? '1px solid rgba(245,158,11,0.4)' : undefined,
-                            background: p.id === selectedPlant.id ? 'rgba(245,158,11,0.05)' : undefined,
+                            border: p.id === selectedPlant.id ? '1px solid var(--sun)' : undefined,
+                            background: p.id === selectedPlant.id ? 'var(--sun-tint)' : undefined,
                             cursor: 'pointer',
                         }} onClick={() => { onSelectPlant(p); showToast?.(`Active plant: ${p.name}`); }}>
                             <div className="flex items-center justify-between">
@@ -138,7 +138,7 @@ export default function AuthPage({ selectedPlant, onSelectPlant, showToast }) {
             </div>
 
             {/* Data Persistence Summary */}
-            <div className="card" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
+            <div className="card" style={{ borderColor: 'var(--rule)' }}>
                 <div className="flex items-center gap-12" style={{ marginBottom: 12 }}>
                     <CloudOff size={16} color="var(--text-muted)" />
                     <div style={{ fontWeight: 700, fontSize: 13 }}>Storage & Persistence</div>
@@ -151,7 +151,7 @@ export default function AuthPage({ selectedPlant, onSelectPlant, showToast }) {
                         ['Gemini API key', 'localStorage (suryaurja_gemini_key, plain text)'],
                         ['Forecast data', 'In-memory + Open-Meteo API (re-fetched on sync)'],
                     ].map(([k, v]) => (
-                        <div key={k} className="flex gap-12" style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: 6, marginBottom: 6 }}>
+                        <div key={k} className="flex gap-12" style={{ borderBottom: '1px solid var(--rule)', paddingBottom: 6, marginBottom: 6 }}>
                             <span style={{ color: 'var(--text-primary)', fontWeight: 600, minWidth: 130 }}>{k}</span>
                             <span>{v}</span>
                         </div>

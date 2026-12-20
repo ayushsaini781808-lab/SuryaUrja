@@ -141,7 +141,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Sidebar activePage={page} onNavigate={setPage} alertCount={overview.activeAlertsCount} />
+      <Sidebar activePage={page} onNavigate={setPage} alertCount={overview.activeAlertsCount} latitude={latitude} longitude={longitude} />
       <div className="main-content">
         <Topbar
           selectedPlant={selectedPlant}
@@ -149,12 +149,12 @@ export default function App() {
           onSelectPlant={handleSelectPlant}
           onUpdateCapacity={handleUpdateCapacity}
           overview={overview}
-          isSynced={isSynced}
-          locationName={locationName}
           page={page}
         />
         <div className="page">
-          {PAGES_MAP[page] || PAGES_MAP.dashboard}
+          <div className="page-enter" key={page}>
+            {PAGES_MAP[page] || PAGES_MAP.dashboard}
+          </div>
         </div>
       </div>
       {toast && <Toast message={toast} />}

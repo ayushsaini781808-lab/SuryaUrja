@@ -79,11 +79,11 @@ export default function ModelsPage({ benchmarks, neuralLayers, featureImportance
                     <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 12 }}>Model Performance Radar</div>
                     <ResponsiveContainer width="100%" height={240}>
                         <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
-                            <PolarGrid stroke="rgba(255,255,255,0.07)" />
-                            <PolarAngleAxis dataKey="metric" tick={{ fontSize: 10, fill: '#64748B' }} />
-                            <Radar name="CNN-LSTM+ENN" dataKey="CNN_LSTM" stroke="var(--amber)" fill="rgba(245,158,11,0.15)" />
-                            <Radar name="LSTM" dataKey="LSTM" stroke="var(--cyan)" fill="rgba(34,211,238,0.08)" />
-                            <Radar name="RF" dataKey="RF" stroke="var(--emerald)" fill="rgba(16,185,129,0.06)" />
+                            <PolarGrid stroke="var(--rule)" />
+                            <PolarAngleAxis dataKey="metric" tick={{ fontSize: 12, fill: 'var(--ink-3)' }} />
+                            <Radar name="CNN-LSTM+ENN" dataKey="CNN_LSTM" stroke="var(--amber)" fill="var(--predicted)" fillOpacity={0.2} />
+                            <Radar name="LSTM" dataKey="LSTM" stroke="var(--cyan)" fill="var(--cell-3)" fillOpacity={0.12} />
+                            <Radar name="RF" dataKey="RF" stroke="var(--emerald)" fill="var(--leaf)" fillOpacity={0.1} />
                         </RadarChart>
                     </ResponsiveContainer>
                     <div className="flex gap-12" style={{ justifyContent: 'center', fontSize: 10, marginTop: 6 }}>
@@ -98,12 +98,12 @@ export default function ModelsPage({ benchmarks, neuralLayers, featureImportance
                     <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 12 }}>MAE Comparison (kW)</div>
                     <ResponsiveContainer width="100%" height={240}>
                         <BarChart data={benchmarks.map(b => ({ name: b.tag.toUpperCase(), mae: b.maeKw, primary: b.isPrimary }))} margin={{ left: -20, bottom: 0 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
-                            <XAxis dataKey="name" tick={{ fontSize: 9, fill: '#64748B' }} axisLine={false} />
-                            <YAxis tick={{ fontSize: 9, fill: '#64748B' }} axisLine={false} />
-                            <Tooltip contentStyle={{ background: 'rgba(8,14,28,0.97)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 11 }} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" />
+                            <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} />
+                            <YAxis tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} />
+                            <Tooltip contentStyle={{ background: 'var(--paper)', color: 'var(--ink)', border: '1px solid var(--rule-strong)', borderRadius: 8, fontSize: 11 }} />
                             <Bar dataKey="mae" name="MAE (kW)" fill="var(--cyan)" radius={[4, 4, 0, 0]}
-                                label={{ position: 'top', fontSize: 9, fill: '#94A3B8' }}
+                                label={{ position: 'top', fontSize: 11, fill: 'var(--ink-4)' }}
                             />
                         </BarChart>
                     </ResponsiveContainer>
@@ -170,7 +170,7 @@ export default function ModelsPage({ benchmarks, neuralLayers, featureImportance
                             ['Known Limitations', 'Performance degrades under severe dust storms; requires plant calibration'],
                             ['Ethical/Privacy', 'Zero PII; advisory forecasts for decision support'],
                         ].map(([k, v]) => (
-                            <div key={k} style={{ padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                            <div key={k} style={{ padding: '8px 0', borderBottom: '1px solid var(--rule)' }}>
                                 <div style={{ fontSize: 10, color: 'var(--amber)', fontWeight: 600 }}>{k}</div>
                                 <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>{v}</div>
                             </div>

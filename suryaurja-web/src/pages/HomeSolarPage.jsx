@@ -116,10 +116,10 @@ function CustomTooltip({ active, payload, label }) {
     if (!active || !payload?.length) return null;
     return (
         <div style={{
-            background: 'rgba(8,14,28,0.97)', border: '1px solid rgba(245,158,11,0.3)',
+            background: 'var(--paper)', border: '1px solid var(--rule-strong)',
             borderRadius: 10, padding: '10px 14px', fontSize: 11, minWidth: 160,
         }}>
-            <div style={{ fontWeight: 700, color: '#f59e0b', marginBottom: 6 }}>{label}</div>
+            <div style={{ fontWeight: 700, color: 'var(--sun-ink)', marginBottom: 6 }}>{label}</div>
             {payload.map(p => (
                 <div key={p.name} style={{ color: p.color, display: 'flex', justifyContent: 'space-between', gap: 16, marginBottom: 2 }}>
                     <span>{p.name}</span><span style={{ fontWeight: 700 }}>{p.value}</span>
@@ -355,10 +355,10 @@ export default function HomeSolarPage({ showToast }) {
             setWeekData(allWeek);
             setSelectedDayIdx(0);
             setLastFetchTime(new Date());
-            showToast?.(`✅ Live weather data synced for ${cityName}`);
+            showToast?.(`Live weather data synced for ${cityName}`);
         } catch (e) {
             setError(e.message);
-            showToast?.(`⚠️ ${e.message}`);
+            showToast?.(`Could not load weather data: ${e.message}`);
         } finally {
             setLoading(false);
         }
@@ -462,7 +462,7 @@ export default function HomeSolarPage({ showToast }) {
         <div className="sc-container">
             {/* ── TOP NAV BAR TOGGLE FOR CALCULATOR vs LIVE WEATHER SIMULATOR ── */}
             <div style={{
-                background: '#0d2818',
+                background: 'var(--cell-deep)',
                 padding: '12px 24px',
                 display: 'flex',
                 alignItems: 'center',
@@ -472,13 +472,13 @@ export default function HomeSolarPage({ showToast }) {
                 gap: 12,
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <Sun size={20} color="#22c55e" />
-                    <span style={{ color: '#fff', fontWeight: 800, fontSize: 15, letterSpacing: '0.5px' }}>
-                        SURYAURJA SOLAR INTELLIGENCE SUITE
+                    <Sun size={20} color="var(--sun-hot)" />
+                    <span style={{ color: '#fff', fontWeight: 800, fontSize: 15, letterSpacing: 0 }}>
+                        SuryaUrja solar intelligence suite
                     </span>
                 </div>
 
-                <div style={{ display: 'flex', background: 'rgba(255,255,255,0.08)', borderRadius: 50, padding: 3, gap: 4 }}>
+                <div style={{ display: 'flex', background: 'rgba(255,255,255,0.08)', borderRadius: 8, padding: 3, gap: 4 }}>
                     <button
                         type="button"
                         onClick={() => setActiveTab('calculator')}
@@ -486,7 +486,7 @@ export default function HomeSolarPage({ showToast }) {
                             background: activeTab === 'calculator' ? 'var(--sc-grad)' : 'transparent',
                             color: '#fff',
                             border: 'none',
-                            borderRadius: 50,
+                            borderRadius: 8,
                             padding: '6px 18px',
                             fontSize: 12,
                             fontWeight: 700,
@@ -505,7 +505,7 @@ export default function HomeSolarPage({ showToast }) {
                             background: activeTab === 'live_weather' ? 'var(--sc-grad)' : 'transparent',
                             color: '#fff',
                             border: 'none',
-                            borderRadius: 50,
+                            borderRadius: 8,
                             padding: '6px 18px',
                             fontSize: 12,
                             fontWeight: 700,
@@ -533,11 +533,11 @@ export default function HomeSolarPage({ showToast }) {
                         <div className="sc-hero-content">
                             <div className="sc-brand-badge">
                                 <Sun size={15} color="#fff" />
-                                <span>SURYAURJA · SOLAR POWER CALCULATOR</span>
+                                <span>SuryaUrja solar power calculator</span>
                             </div>
 
                             <h1 className="sc-hero-title">
-                                Go Solar, Save <span>Big</span>
+                                Go solar. Save <span>big</span>.
                             </h1>
 
                             <p className="sc-hero-sub">
@@ -565,7 +565,7 @@ export default function HomeSolarPage({ showToast }) {
                             <div className="sc-section">
                                 <div className="sc-section-label">
                                     <div className="sc-step-num">1</div>
-                                    <span>STEP ONE</span>
+                                    <span>Step one</span>
                                 </div>
                                 <div className="sc-section-title">
                                     How would you like to calculate?
@@ -585,7 +585,7 @@ export default function HomeSolarPage({ showToast }) {
                                         className={`sc-method-card ${calcMethod === 'units' ? 'active' : ''}`}
                                         onClick={() => setCalcMethod('units')}
                                     >
-                                        <div className="sc-method-icon">⚡</div>
+                                        <div className="sc-method-icon"><Zap size={22} /></div>
                                         <h3>Monthly Units</h3>
                                         <p>Enter electricity consumption in kWh</p>
                                     </div>
@@ -594,7 +594,7 @@ export default function HomeSolarPage({ showToast }) {
                                         className={`sc-method-card ${calcMethod === 'area' ? 'active' : ''}`}
                                         onClick={() => setCalcMethod('area')}
                                     >
-                                        <div className="sc-method-icon">🏠</div>
+                                        <div className="sc-method-icon"><Home size={22} /></div>
                                         <h3>Roof Area</h3>
                                         <p>Enter your available rooftop area</p>
                                     </div>
@@ -625,9 +625,9 @@ export default function HomeSolarPage({ showToast }) {
                                                         type="button"
                                                         onClick={() => setBillAmount(val)}
                                                         style={{
-                                                            background: billAmount === val ? '#dcfce7' : '#fff',
-                                                            border: `1px solid ${billAmount === val ? '#16a34a' : '#d4ebd9'}`,
-                                                            color: billAmount === val ? '#15803d' : '#537359',
+                                                            background: billAmount === val ? 'var(--leaf-tint)' : 'var(--paper)',
+                                                            border: `1px solid ${billAmount === val ? 'var(--leaf-ink)' : 'var(--rule)'}`,
+                                                            color: billAmount === val ? 'var(--leaf-ink)' : 'var(--ink-3)',
                                                             padding: '4px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer',
                                                         }}
                                                     >
@@ -644,7 +644,7 @@ export default function HomeSolarPage({ showToast }) {
                                                 <Zap size={15} color="var(--sc-green)" /> Monthly Electricity Consumption
                                             </label>
                                             <div className="sc-input-wrap">
-                                                <div className="sc-addon-left">⚡</div>
+                                                <div className="sc-addon-left"><Zap size={17} /></div>
                                                 <input
                                                     type="number"
                                                     min="20"
@@ -665,7 +665,7 @@ export default function HomeSolarPage({ showToast }) {
                                             </label>
                                             <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 12 }}>
                                                 <div className="sc-input-wrap">
-                                                    <div className="sc-addon-left">🏠</div>
+                                                    <div className="sc-addon-left"><Home size={17} /></div>
                                                     <input
                                                         type="number"
                                                         min="50"
@@ -675,9 +675,9 @@ export default function HomeSolarPage({ showToast }) {
                                                         placeholder="e.g. 600"
                                                     />
                                                 </div>
-                                                <div style={{ display: 'flex', border: '2px solid #d4ebd9', borderRadius: 14, overflow: 'hidden' }}>
-                                                    <button type="button" onClick={() => setAreaUnit('sqft')} style={{ padding: '0 16px', background: areaUnit === 'sqft' ? 'var(--sc-grad)' : '#fff', color: areaUnit === 'sqft' ? '#fff' : '#537359', border: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>Sq. Ft</button>
-                                                    <button type="button" onClick={() => setAreaUnit('sqm')} style={{ padding: '0 16px', background: areaUnit === 'sqm' ? 'var(--sc-grad)' : '#fff', color: areaUnit === 'sqm' ? '#fff' : '#537359', border: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>Sq. M</button>
+                                                <div style={{ display: 'flex', border: '2px solid var(--rule)', borderRadius: 8, overflow: 'hidden' }}>
+                                                    <button type="button" onClick={() => setAreaUnit('sqft')} style={{ padding: '0 16px', background: areaUnit === 'sqft' ? 'var(--sc-grad)' : 'var(--paper)', color: areaUnit === 'sqft' ? '#fff' : 'var(--ink-3)', border: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>Sq. Ft</button>
+                                                    <button type="button" onClick={() => setAreaUnit('sqm')} style={{ padding: '0 16px', background: areaUnit === 'sqm' ? 'var(--sc-grad)' : 'var(--paper)', color: areaUnit === 'sqm' ? '#fff' : 'var(--ink-3)', border: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>Sq. M</button>
                                                 </div>
                                             </div>
                                             <div style={{ marginTop: 14 }}>
@@ -696,7 +696,7 @@ export default function HomeSolarPage({ showToast }) {
                             <div className="sc-section">
                                 <div className="sc-section-label">
                                     <div className="sc-step-num">2</div>
-                                    <span>STEP TWO</span>
+                                    <span>Step two</span>
                                 </div>
                                 <div className="sc-section-title">
                                     Your Location & Customer Type
@@ -758,7 +758,7 @@ export default function HomeSolarPage({ showToast }) {
                             <div className="sc-section">
                                 <div className="sc-section-label">
                                     <div className="sc-step-num">3</div>
-                                    <span>STEP THREE</span>
+                                    <span>Step three</span>
                                 </div>
                                 <div className="sc-section-title">
                                     Your Electricity Unit Cost
@@ -901,28 +901,28 @@ export default function HomeSolarPage({ showToast }) {
                 <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 24 }}>
                     {/* Header bar with Live badge & City Search */}
                     <div style={{
-                        background: 'linear-gradient(135deg, rgba(245,158,11,0.15) 0%, rgba(6,182,212,0.08) 100%)',
-                        border: '1px solid rgba(245,158,11,0.25)', borderRadius: 16, padding: '20px 24px',
+                        background: 'var(--paper-2)',
+                        border: '1px solid var(--rule)', borderRadius: 10, padding: '20px 24px',
                         display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
                     }}>
                         <div style={{
-                            width: 48, height: 48, borderRadius: 14,
-                            background: 'linear-gradient(135deg, #f59e0b, #fbbf24)',
+                            width: 48, height: 48, borderRadius: 8,
+                            background: 'var(--sun)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                         }}>
-                            <Home size={22} color="#000" />
+                            <Home size={22} color="var(--cell-deep)" />
                         </div>
                         <div style={{ flex: 1 }}>
                             <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--sc-text)' }}>
                                 Live City Solar & Weather Forecasting Simulator
                             </div>
                             <div style={{ fontSize: 12, color: 'var(--sc-muted)' }}>
-                                Search <strong>any city globally</strong> · Set custom capacity & electricity tariff rate · Get live 7-day power output & financial savings forecast
+                                Search any city, set the plant capacity and your electricity rate, and get a live 7-day output and savings forecast.
                             </div>
                         </div>
                         {lastFetchTime && (
-                            <div style={{ fontSize: 11, color: '#16a34a', fontWeight: 700 }}>
-                                ● LIVE SYNCHRONIZED ({lastFetchTime.toLocaleTimeString('en-IN', { hour12: false })})
+                            <div style={{ fontSize: 11, color: 'var(--leaf-ink)', fontWeight: 700 }}>
+                                Live data synced at {lastFetchTime.toLocaleTimeString('en-IN', { hour12: false })}
                             </div>
                         )}
                     </div>
@@ -942,17 +942,17 @@ export default function HomeSolarPage({ showToast }) {
                             {showSearchDrop && searchResults.length > 0 && (
                                 <div style={{
                                     position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 100,
-                                    background: '#fff', border: '1px solid #d4ebd9', borderRadius: 12,
-                                    boxShadow: '0 8px 24px rgba(0,0,0,0.12)', marginTop: 4, overflow: 'hidden',
+                                    background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 8,
+                                    boxShadow: 'var(--shadow-pop)', marginTop: 4, overflow: 'hidden',
                                 }}>
                                     {searchResults.map(res => (
                                         <div
                                             key={`${res.id}-${res.latitude}`}
                                             onClick={() => handleSelectSearchResult(res)}
-                                            style={{ padding: '10px 14px', borderBottom: '1px solid #f0f4f1', cursor: 'pointer' }}
+                                            style={{ padding: '10px 14px', borderBottom: '1px solid var(--rule)', cursor: 'pointer' }}
                                         >
                                             <div style={{ fontWeight: 700, fontSize: 13 }}>{res.name}</div>
-                                            <div style={{ fontSize: 10, color: '#537359' }}>{[res.admin1, res.country].filter(Boolean).join(', ')}</div>
+                                            <div style={{ fontSize: 10, color: 'var(--ink-3)' }}>{[res.admin1, res.country].filter(Boolean).join(', ')}</div>
                                         </div>
                                     ))}
                                 </div>
@@ -964,10 +964,10 @@ export default function HomeSolarPage({ showToast }) {
                             onClick={handleGps}
                             style={{
                                 display: 'flex', alignItems: 'center', gap: 6,
-                                background: isGpsActive ? '#dcfce7' : '#fff',
-                                border: `1px solid ${isGpsActive ? '#16a34a' : '#d4ebd9'}`,
-                                color: isGpsActive ? '#15803d' : '#537359',
-                                borderRadius: 14, padding: '0 16px', fontWeight: 700, cursor: 'pointer',
+                                background: isGpsActive ? 'var(--leaf-tint)' : 'var(--paper)',
+                                border: `1px solid ${isGpsActive ? 'var(--leaf-ink)' : 'var(--rule)'}`,
+                                color: isGpsActive ? 'var(--leaf-ink)' : 'var(--ink-3)',
+                                borderRadius: 8, padding: '0 16px', fontWeight: 700, cursor: 'pointer',
                             }}
                         >
                             <Navigation size={15} /> GPS
@@ -979,7 +979,7 @@ export default function HomeSolarPage({ showToast }) {
                             style={{
                                 display: 'flex', alignItems: 'center', gap: 6,
                                 background: 'var(--sc-grad)', color: '#fff',
-                                border: 'none', borderRadius: 14, padding: '0 20px', fontWeight: 700, cursor: 'pointer',
+                                border: 'none', borderRadius: 8, padding: '0 20px', fontWeight: 700, cursor: 'pointer',
                             }}
                         >
                             <RefreshCw size={15} className={loading ? 'spin' : ''} /> Sync
@@ -987,15 +987,15 @@ export default function HomeSolarPage({ showToast }) {
                     </div>
 
                     {/* Solar PV System Configurator with CAPACITY (kW), PANEL TECH, and ELECTRICITY RATE TARIFF (₹/kWh) */}
-                    <div style={{ background: '#fff', border: '1px solid #d4ebd9', borderRadius: 20, padding: 24 }}>
+                    <div style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 10, padding: 24 }}>
                         <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
                             <Settings size={18} color="var(--sc-green)" /> Custom PV Plant & Electricity Tariff Configurator
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24 }}>
                             {/* 1. Solar kW Keyboard Input + Range Slider */}
                             <div>
-                                <label style={{ fontSize: 12, fontWeight: 700, color: '#537359', display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                                    <span>🔆 Solar System Capacity (kWp)</span>
+                                <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-3)', display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                                    <span>Solar System Capacity (kWp)</span>
                                     <span style={{ color: 'var(--sc-green)' }}>Type 0.5 to 100 kW via keyboard</span>
                                 </label>
                                 <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -1028,9 +1028,9 @@ export default function HomeSolarPage({ showToast }) {
                                             type="button"
                                             onClick={() => handleCapacitySliderChange(kw)}
                                             style={{
-                                                background: capacityKw === kw ? '#dcfce7' : '#f8fbf9',
-                                                border: `1px solid ${capacityKw === kw ? '#16a34a' : '#d4ebd9'}`,
-                                                color: capacityKw === kw ? '#15803d' : '#537359',
+                                                background: capacityKw === kw ? 'var(--leaf-tint)' : 'var(--paper-2)',
+                                                border: `1px solid ${capacityKw === kw ? 'var(--leaf-ink)' : 'var(--rule)'}`,
+                                                color: capacityKw === kw ? 'var(--leaf-ink)' : 'var(--ink-3)',
                                                 padding: '3px 10px',
                                                 borderRadius: 8,
                                                 fontSize: 11,
@@ -1046,8 +1046,8 @@ export default function HomeSolarPage({ showToast }) {
 
                             {/* 2. ELECTRIC RATE / TARIFF SELECTOR (₹/kWh) */}
                             <div>
-                                <label style={{ fontSize: 12, fontWeight: 700, color: '#537359', display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                                    <span>⚡ Electricity Rate / Tariff (₹/kWh)</span>
+                                <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-3)', display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                                    <span>Electricity rate (₹/kWh)</span>
                                     <span style={{ color: 'var(--sc-green)' }}>Adjust to calculate financial savings</span>
                                 </label>
                                 <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -1080,9 +1080,9 @@ export default function HomeSolarPage({ showToast }) {
                                             type="button"
                                             onClick={() => setTariff(tr)}
                                             style={{
-                                                background: tariff === tr ? '#dcfce7' : '#f8fbf9',
-                                                border: `1px solid ${tariff === tr ? '#16a34a' : '#d4ebd9'}`,
-                                                color: tariff === tr ? '#15803d' : '#537359',
+                                                background: tariff === tr ? 'var(--leaf-tint)' : 'var(--paper-2)',
+                                                border: `1px solid ${tariff === tr ? 'var(--leaf-ink)' : 'var(--rule)'}`,
+                                                color: tariff === tr ? 'var(--leaf-ink)' : 'var(--ink-3)',
                                                 padding: '3px 10px',
                                                 borderRadius: 8,
                                                 fontSize: 11,
@@ -1098,19 +1098,19 @@ export default function HomeSolarPage({ showToast }) {
 
                             {/* 3. Panel Tech Selection */}
                             <div>
-                                <label style={{ fontSize: 12, fontWeight: 700, color: '#537359', display: 'block', marginBottom: 6 }}>
-                                    🛡️ Panel Technology
+                                <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-3)', display: 'block', marginBottom: 6 }}>
+                                    Panel Technology
                                 </label>
                                 <select
                                     value={panelTypeId}
                                     onChange={(e) => handlePanelTypeChange(e.target.value)}
-                                    style={{ width: '100%', padding: '10px 14px', borderRadius: 12, border: '1px solid #d4ebd9', fontWeight: 700, outline: 'none' }}
+                                    style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1px solid var(--rule)', fontWeight: 700, outline: 'none' }}
                                 >
                                     {PANEL_TYPES.map(p => (
                                         <option key={p.id} value={p.id}>{p.label}</option>
                                     ))}
                                 </select>
-                                <div style={{ fontSize: 11, color: '#537359', marginTop: 6 }}>
+                                <div style={{ fontSize: 11, color: 'var(--ink-3)', marginTop: 6 }}>
                                     {PANEL_TYPES.find(p => p.id === panelTypeId)?.desc}
                                 </div>
                             </div>
@@ -1121,8 +1121,8 @@ export default function HomeSolarPage({ showToast }) {
                     {todayResult && (
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
                             {/* Today Output */}
-                            <div style={{ background: 'linear-gradient(135deg, #108e48, #16a34a)', borderRadius: 20, padding: 20, color: '#fff' }}>
-                                <div style={{ fontSize: 11, textTransform: 'uppercase', opacity: 0.85, fontWeight: 700 }}>TODAY'S GENERATION</div>
+                            <div style={{ background: 'var(--cell)', borderRadius: 10, padding: 20, color: '#fff' }}>
+                                <div style={{ fontSize: 11, opacity: 0.85, fontWeight: 700 }}>Today's generation</div>
                                 <div style={{ fontSize: 30, fontWeight: 900, marginTop: 4 }}>
                                     {todayResult.totalKwh} <span style={{ fontSize: 14 }}>kWh</span>
                                 </div>
@@ -1132,34 +1132,34 @@ export default function HomeSolarPage({ showToast }) {
                             </div>
 
                             {/* Today Savings */}
-                            <div style={{ background: '#fff', border: '1px solid #d4ebd9', borderRadius: 20, padding: 20 }}>
-                                <div style={{ fontSize: 11, textTransform: 'uppercase', color: '#537359', fontWeight: 700 }}>TODAY'S SAVINGS</div>
-                                <div style={{ fontSize: 28, fontWeight: 900, color: '#16a34a', marginTop: 4 }}>
+                            <div style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 10, padding: 20 }}>
+                                <div style={{ fontSize: 11, color: 'var(--ink-3)', fontWeight: 700 }}>Today's savings</div>
+                                <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--leaf-ink)', marginTop: 4 }}>
                                     ₹{formatRupees(todayResult.totalKwh * tariff)}
                                 </div>
-                                <div style={{ fontSize: 11, color: '#537359', marginTop: 4 }}>
+                                <div style={{ fontSize: 11, color: 'var(--ink-3)', marginTop: 4 }}>
                                     @ ₹{Number(tariff).toFixed(2)} / unit electricity rate
                                 </div>
                             </div>
 
                             {/* Monthly Savings */}
-                            <div style={{ background: '#fff', border: '1px solid #d4ebd9', borderRadius: 20, padding: 20 }}>
-                                <div style={{ fontSize: 11, textTransform: 'uppercase', color: '#537359', fontWeight: 700 }}>ESTIMATED MONTHLY SAVINGS</div>
-                                <div style={{ fontSize: 28, fontWeight: 900, color: '#16a34a', marginTop: 4 }}>
+                            <div style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 10, padding: 20 }}>
+                                <div style={{ fontSize: 11, color: 'var(--ink-3)', fontWeight: 700 }}>Estimated monthly savings</div>
+                                <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--leaf-ink)', marginTop: 4 }}>
                                     ₹{formatRupees(todayResult.totalKwh * 30 * tariff)}
                                 </div>
-                                <div style={{ fontSize: 11, color: '#537359', marginTop: 4 }}>
+                                <div style={{ fontSize: 11, color: 'var(--ink-3)', marginTop: 4 }}>
                                     ~{Math.round(todayResult.totalKwh * 30)} kWh monthly bill offset
                                 </div>
                             </div>
 
                             {/* Annual Savings */}
-                            <div style={{ background: '#fff', border: '1px solid #d4ebd9', borderRadius: 20, padding: 20 }}>
-                                <div style={{ fontSize: 11, textTransform: 'uppercase', color: '#537359', fontWeight: 700 }}>ANNUAL SAVINGS (YEAR 1)</div>
-                                <div style={{ fontSize: 28, fontWeight: 900, color: '#0f5132', marginTop: 4 }}>
+                            <div style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 10, padding: 20 }}>
+                                <div style={{ fontSize: 11, color: 'var(--ink-3)', fontWeight: 700 }}>Annual savings (year 1)</div>
+                                <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--ink)', marginTop: 4 }}>
                                     ₹{formatRupees(todayResult.totalKwh * 365 * 0.98 * tariff)}
                                 </div>
-                                <div style={{ fontSize: 11, color: '#537359', marginTop: 4 }}>
+                                <div style={{ fontSize: 11, color: 'var(--ink-3)', marginTop: 4 }}>
                                     ~{Math.round(todayResult.totalKwh * 365 * 0.98)} kWh total yearly generation
                                 </div>
                             </div>
@@ -1168,12 +1168,12 @@ export default function HomeSolarPage({ showToast }) {
 
                     {/* NEXT 7 DAYS FORECAST CARDS */}
                     {weekData && weekData.length > 0 && (
-                        <div style={{ background: '#fff', border: '1px solid #d4ebd9', borderRadius: 20, padding: 24 }}>
+                        <div style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 10, padding: 24 }}>
                             <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'space-between' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                     <Calendar size={18} color="var(--sc-green)" /> Next 7 Days Predicted Output & Weather
                                 </div>
-                                <span style={{ fontSize: 12, color: '#537359', fontWeight: 600 }}>Click any day to view detailed hourly curve</span>
+                                <span style={{ fontSize: 12, color: 'var(--ink-3)', fontWeight: 600 }}>Click any day to view detailed hourly curve</span>
                             </div>
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 12 }}>
@@ -1186,15 +1186,15 @@ export default function HomeSolarPage({ showToast }) {
                                             key={day.dateStr}
                                             onClick={() => setSelectedDayIdx(idx)}
                                             style={{
-                                                background: isSelected ? 'linear-gradient(135deg, #108e48, #16a34a)' : '#f8fbf9',
-                                                color: isSelected ? '#fff' : '#132a18',
-                                                border: `2px solid ${isSelected ? '#16a34a' : '#d4ebd9'}`,
-                                                borderRadius: 16,
+                                                background: isSelected ? 'var(--cell)' : 'var(--paper-2)',
+                                                color: isSelected ? '#fff' : 'var(--ink)',
+                                                border: `2px solid ${isSelected ? 'var(--leaf-ink)' : 'var(--rule)'}`,
+                                                borderRadius: 10,
                                                 padding: '14px 10px',
                                                 cursor: 'pointer',
                                                 textAlign: 'center',
                                                 transition: 'all 0.2s ease',
-                                                boxShadow: isSelected ? '0 6px 18px rgba(16, 142, 72, 0.3)' : 'none',
+                                                boxShadow: 'none',
                                             }}
                                         >
                                             <div style={{ fontSize: 11, fontWeight: 700, opacity: isSelected ? 0.9 : 0.7 }}>
@@ -1204,7 +1204,7 @@ export default function HomeSolarPage({ showToast }) {
                                             <div style={{ fontSize: 16, fontWeight: 900 }}>
                                                 {day.totalKwh} <span style={{ fontSize: 10 }}>kWh</span>
                                             </div>
-                                            <div style={{ fontSize: 11, fontWeight: 700, color: isSelected ? '#fff' : '#16a34a', marginTop: 2 }}>
+                                            <div style={{ fontSize: 11, fontWeight: 700, color: isSelected ? '#fff' : 'var(--leaf-ink)', marginTop: 2 }}>
                                                 ₹{formatRupees(daySavings)}
                                             </div>
                                             <div style={{ fontSize: 10, opacity: 0.75, marginTop: 4 }}>
@@ -1218,9 +1218,9 @@ export default function HomeSolarPage({ showToast }) {
                     )}
 
                     {/* Hourly Output Curve for Selected Day */}
-                    <div style={{ background: '#fff', border: '1px solid #d4ebd9', borderRadius: 20, padding: 24 }}>
+                    <div style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 10, padding: 24 }}>
                         <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span>📈 Hourly Generation Profile for {selectedDayIdx === 0 ? 'Today' : selectedDayData?.dayLabel} ({capacityKw} kWp System @ ₹{Number(tariff).toFixed(2)}/kWh)</span>
+                            <span>Hourly Generation Profile for {selectedDayIdx === 0 ? 'Today' : selectedDayData?.dayLabel} ({capacityKw} kWp System @ ₹{Number(tariff).toFixed(2)}/kWh)</span>
                             <span style={{ fontSize: 12, color: 'var(--sc-green)', fontWeight: 700 }}>
                                 {selectedDayData ? `${selectedDayData.totalKwh} kWh Total` : ''}
                             </span>
@@ -1230,15 +1230,15 @@ export default function HomeSolarPage({ showToast }) {
                                 <AreaChart data={chartHourly}>
                                     <defs>
                                         <linearGradient id="liveSolarGrad" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#16a34a" stopOpacity={0.4} />
-                                            <stop offset="95%" stopColor="#16a34a" stopOpacity={0.0} />
+                                            <stop offset="5%" stopColor="var(--predicted)" stopOpacity={0.4} />
+                                            <stop offset="95%" stopColor="var(--predicted)" stopOpacity={0.0} />
                                         </linearGradient>
                                     </defs>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="#e2ece4" />
+                                    <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" />
                                     <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                                     <YAxis tick={{ fontSize: 11 }} unit=" kW" />
                                     <Tooltip content={<CustomTooltip />} />
-                                    <Area type="monotone" dataKey="kw" stroke="#16a34a" strokeWidth={2.5} fill="url(#liveSolarGrad)" name="Generation (kW)" />
+                                    <Area type="monotone" dataKey="kw" stroke="var(--predicted)" strokeWidth={2.5} fill="url(#liveSolarGrad)" name="Generation (kW)" />
                                 </AreaChart>
                             </ResponsiveContainer>
                         </div>

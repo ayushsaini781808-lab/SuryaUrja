@@ -36,11 +36,11 @@ export default function MultiDayPage({
                     {/* Real kW Capacity Keyboard Input */}
                     <div style={{
                         display: 'flex', alignItems: 'center', gap: 8,
-                        background: '#f8fbf9', border: '1px solid rgba(22,163,74,0.3)',
+                        background: 'var(--paper)', border: '1px solid var(--rule-strong)',
                         borderRadius: 12, padding: '6px 14px',
                     }}>
-                        <Zap size={15} color="#16a34a" />
-                        <span style={{ fontSize: 12, fontWeight: 700, color: '#15803d' }}>Real Capacity:</span>
+                        <Zap size={15} color="var(--leaf-ink)" />
+                        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--leaf-ink)' }}>Real Capacity:</span>
                         <input
                             type="number"
                             min="0.1"
@@ -49,13 +49,13 @@ export default function MultiDayPage({
                             value={kwInput}
                             onChange={(e) => handleKwChange(e.target.value)}
                             style={{
-                                width: 75, border: '1px solid rgba(22,163,74,0.4)',
-                                borderRadius: 8, padding: '4px 8px', background: '#fff',
-                                fontWeight: 900, fontSize: 14, color: '#0f5132',
+                                width: 75, border: '1px solid var(--rule-strong)',
+                                borderRadius: 8, padding: '4px 8px', background: 'var(--paper)',
+                                fontWeight: 900, fontSize: 14, color: 'var(--ink)',
                                 outline: 'none', textAlign: 'center',
                             }}
                         />
-                        <span style={{ fontSize: 12, fontWeight: 800, color: '#15803d' }}>kW</span>
+                        <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--leaf-ink)' }}>kW</span>
                     </div>
 
                     <button className="btn btn-amber" onClick={onExportCsv}>
@@ -72,17 +72,17 @@ export default function MultiDayPage({
                     return (
                         <div key={idx} className={`day-card ${selectedDayIndex === idx ? 'active' : ''}`} onClick={() => onSelectDay(idx)}>
                             <div className="flex justify-between items-center">
-                                <span className="dc-label" style={{ color: selectedDayIndex === idx ? 'var(--amber)' : 'var(--text-muted)' }}>
+                                <span className="dc-label" style={{ color: selectedDayIndex === idx ? 'var(--sun-hot)' : 'var(--text-muted)' }}>
                                     {isHistorical ? 'Yesterday' : idx === 1 ? 'Today' : `Day +${idx}`}
                                 </span>
                                 <span>{wc.icon}</span>
                             </div>
-                            <div className="dc-peak" style={{ color: selectedDayIndex === idx ? 'var(--amber)' : 'var(--text-primary)' }}>
+                            <div className="dc-peak" style={{ color: selectedDayIndex === idx ? 'var(--sun-hot)' : 'var(--text-primary)' }}>
                                 {Math.round(day.peakPowerKw)} kW
                             </div>
                             <div className="dc-total">{Math.round(day.totalEnergyKwh)} kWh</div>
                             <div style={{ marginTop: 4 }}>
-                                <span className={`badge ${isHistorical ? 'badge-cyan' : 'badge-emerald'}`} style={{ fontSize: 9 }}>
+                                <span className={`badge ${isHistorical ? 'badge-cyan' : 'badge-emerald'}`} style={{ fontSize: 11 }}>
                                     {isHistorical ? 'Actual SCADA' : 'ENN Forecast'}
                                 </span>
                             </div>
@@ -110,9 +110,9 @@ export default function MultiDayPage({
                                 type="button"
                                 onClick={() => handleKwChange(String(kw))}
                                 style={{
-                                    background: capacity === kw ? '#dcfce7' : 'var(--bg-surface)',
-                                    border: `1px solid ${capacity === kw ? '#16a34a' : 'var(--border)'}`,
-                                    color: capacity === kw ? '#15803d' : 'var(--text-secondary)',
+                                    background: capacity === kw ? 'var(--leaf-tint)' : 'var(--bg-surface)',
+                                    border: `1px solid ${capacity === kw ? 'var(--leaf-ink)' : 'var(--border)'}`,
+                                    color: capacity === kw ? 'var(--leaf-ink)' : 'var(--text-secondary)',
                                     padding: '2px 8px', borderRadius: 6, fontSize: 11, fontWeight: 700, cursor: 'pointer',
                                 }}
                             >

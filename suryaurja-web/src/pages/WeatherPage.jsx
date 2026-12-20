@@ -162,10 +162,10 @@ export default function WeatherPage({
                     <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>📊 Live GHI & Forecast Power (Open-Meteo)</div>
                     <ResponsiveContainer width="100%" height={220}>
                         <LineChart data={chartData} margin={{ left: -20, right: 10 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
-                            <XAxis dataKey="time" tick={{ fontSize: 9, fill: '#64748B' }} axisLine={false} />
-                            <YAxis tick={{ fontSize: 9, fill: '#64748B' }} axisLine={false} />
-                            <Tooltip contentStyle={{ background: 'rgba(8,14,28,0.97)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 11 }} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" />
+                            <XAxis dataKey="time" tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} />
+                            <YAxis tick={{ fontSize: 11, fill: 'var(--ink-3)' }} axisLine={false} />
+                            <Tooltip contentStyle={{ background: 'var(--paper)', color: 'var(--ink)', border: '1px solid var(--rule-strong)', borderRadius: 8, fontSize: 11 }} />
                             <Line dataKey="ghi" name="GHI (W/m²)" stroke="var(--amber)" strokeWidth={2} dot={false} />
                             <Line dataKey="power" name="PV Power (kW)" stroke="var(--cyan)" strokeWidth={2} dot={false} />
                         </LineChart>

@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import { AlertTriangle, Info, Zap, CheckCircle, Filter } from 'lucide-react';
 import { saveAlerts } from '../api/index';
 
+const sentence = (t) => t.charAt(0) + t.slice(1).toLowerCase();
+
 const SEVERITY_CONFIG = {
-    CRITICAL: { color: 'var(--rose)', bg: 'rgba(244,63,94,0.08)', border: 'rgba(244,63,94,0.4)', icon: Zap, badge: 'badge-rose' },
-    WARNING: { color: 'var(--amber)', bg: 'rgba(245,158,11,0.05)', border: 'rgba(245,158,11,0.3)', icon: AlertTriangle, badge: 'badge-amber' },
-    INFO: { color: 'var(--cyan)', bg: 'rgba(34,211,238,0.04)', border: 'rgba(34,211,238,0.25)', icon: Info, badge: 'badge-cyan' },
+    CRITICAL: { color: 'var(--rose)', bg: 'color-mix(in srgb, var(--fault) 7%, var(--paper))', border: 'color-mix(in srgb, var(--fault) 45%, var(--rule))', icon: Zap, badge: 'badge-rose' },
+    WARNING: { color: 'var(--amber)', bg: 'color-mix(in srgb, var(--sun) 8%, var(--paper))', border: 'color-mix(in srgb, var(--sun) 50%, var(--rule))', icon: AlertTriangle, badge: 'badge-amber' },
+    INFO: { color: 'var(--cyan)', bg: 'color-mix(in srgb, var(--cell-3) 6%, var(--paper))', border: 'color-mix(in srgb, var(--cell-3) 40%, var(--rule))', icon: Info, badge: 'badge-cyan' },
 };
 
 const THRESHOLDS = [
@@ -41,15 +43,15 @@ export default function AlertsPage({ alerts, onAcknowledge, showToast }) {
             {/* Stats Row */}
             <div className="metric-grid">
                 {[
-                    { label: 'Critical', count: critCount, total: alerts.filter(a => a.severity === 'CRITICAL').length, badgeClass: 'badge-rose', emoji: '🔴' },
-                    { label: 'Warning', count: warnCount, total: alerts.filter(a => a.severity === 'WARNING').length, badgeClass: 'badge-amber', emoji: '🟡' },
-                    { label: 'Info', count: infoCount, total: alerts.filter(a => a.severity === 'INFO').length, badgeClass: 'badge-cyan', emoji: '🔵' },
-                    { label: 'Total Active', count: alerts.filter(a => !a.isAcknowledged).length, total: alerts.length, badgeClass: 'badge-purple', emoji: '📊' },
-                ].map(({ label, count, total, badgeClass, emoji }) => (
+                    { label: 'Critical', count: critCount, total: alerts.filter(a => a.severity === 'CRITICAL').length, badgeClass: 'badge-rose', dot: 'var(--fault)' },
+                    { label: 'Warning', count: warnCount, total: alerts.filter(a => a.severity === 'WARNING').length, badgeClass: 'badge-amber', dot: 'var(--sun)' },
+                    { label: 'Info', count: infoCount, total: alerts.filter(a => a.severity === 'INFO').length, badgeClass: 'badge-cyan', dot: 'var(--cell-3)' },
+                    { label: 'Total active', count: alerts.filter(a => !a.isAcknowledged).length, total: alerts.length, badgeClass: 'badge-purple', dot: 'var(--ink-3)' },
+                ].map(({ label, count, total, badgeClass, dot }) => (
                     <div className="metric-card" key={label}>
                         <div className="metric-card-header">
                             <span className="metric-label">{label}</span>
-                            <span>{emoji}</span>
+                            <span className="sev-dot" style={{ background: dot }} aria-hidden="true" />
                         </div>
                         <div className="metric-value">{count}</div>
                         <span className={`badge ${badgeClass}`}>{total} total</span>
@@ -64,7 +66,7 @@ export default function AlertsPage({ alerts, onAcknowledge, showToast }) {
                         <Filter size={14} color="var(--text-muted)" />
                         <div className="chip-row">
                             {['ALL', 'ACTIVE', 'CRITICAL', 'WARNING', 'INFO'].map(f => (
-                                <button key={f} className={`chip ${filter === f ? 'active-amber' : ''}`} onClick={() => setFilter(f)}>{f}</button>
+                                <button key={f} className={`chip ${filter === f ? 'active-amber' : ''}`} onClick={() => setFilter(f)}>{sentence(f)}</button>
                             ))}
                         </div>
                     </div>
@@ -87,7 +89,7 @@ export default function AlertsPage({ alerts, onAcknowledge, showToast }) {
                     return (
                         <div key={alert.id} className="alert-card" style={{
                             background: alert.isAcknowledged ? 'var(--bg-card)' : cfg.bg,
-                            borderColor: alert.isAcknowledged ? 'rgba(255,255,255,0.06)' : cfg.border,
+                            borderColor: alert.isAcknowledged ? 'var(--rule)' : cfg.border,
                             opacity: alert.isAcknowledged ? 0.65 : 1,
                         }}>
                             <div className="flex items-center justify-between">
@@ -96,7 +98,7 @@ export default function AlertsPage({ alerts, onAcknowledge, showToast }) {
                                     <div>
                                         <div className="flex items-center gap-8" style={{ marginBottom: 3 }}>
                                             <span style={{ fontWeight: 700, fontSize: 13, color: alert.isAcknowledged ? 'var(--text-secondary)' : 'var(--text-primary)' }}>{alert.type}</span>
-                                            <span className={`badge ${cfg.badge}`}>{alert.severity}</span>
+                                            <span className={`badge ${cfg.badge}`}>{sentence(alert.severity)}</span>
                                             {alert.isAcknowledged && <span className="badge badge-emerald">✓ ACK</span>}
                                         </div>
                                         <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6 }}>{formatTime(alert.timestamp)}</div>

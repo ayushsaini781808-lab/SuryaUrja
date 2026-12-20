@@ -28,7 +28,11 @@ export default function ChatPage({ selectedPlant, activeHourPoint, showToast }) 
     const [showKeyInput, setShowKeyInput] = useState(!getGeminiKey());
     const bottomRef = useRef(null);
 
-    useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, isLoading]);
+    useEffect(() => {
+        // scroll only the message list, never the whole window
+        const el = bottomRef.current?.parentElement;
+        el?.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    }, [messages, isLoading]);
     useEffect(() => { saveChatHistory(messages); }, [messages]);
 
     const sendMessage = async (text) => {
@@ -86,10 +90,10 @@ export default function ChatPage({ selectedPlant, activeHourPoint, showToast }) 
                                 {selectedRole.icon} {selectedRole.title} ▾
                             </button>
                             {showRoles && (
-                                <div style={{ position: 'absolute', top: '110%', left: 0, zIndex: 200, background: '#0D1829', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, overflow: 'hidden', minWidth: 220, boxShadow: '0 16px 48px rgba(0,0,0,0.5)' }}>
+                                <div style={{ position: 'absolute', top: '110%', left: 0, zIndex: 200, background: 'var(--paper)', border: '1px solid var(--rule-strong)', borderRadius: 12, overflow: 'hidden', minWidth: 220, boxShadow: 'var(--shadow-pop)' }}>
                                     {CHATBOT_ROLES.map(r => (
                                         <div key={r.id} onClick={() => { setRole(r); setShowRoles(false); }}
-                                            style={{ padding: '10px 14px', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)', background: r.id === selectedRole.id ? 'rgba(245,158,11,0.1)' : 'transparent' }}>
+                                            style={{ padding: '10px 14px', cursor: 'pointer', borderBottom: '1px solid var(--rule)', background: r.id === selectedRole.id ? 'var(--sun-tint)' : 'transparent' }}>
                                             <div style={{ fontSize: 12, fontWeight: 600 }}>{r.icon} {r.title}</div>
                                             <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>{r.description}</div>
                                         </div>
@@ -104,10 +108,10 @@ export default function ChatPage({ selectedPlant, activeHourPoint, showToast }) 
                                 {selectedModel.name} ▾
                             </button>
                             {showModels && (
-                                <div style={{ position: 'absolute', top: '110%', left: 0, zIndex: 200, background: '#0D1829', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, overflow: 'hidden', minWidth: 220, boxShadow: '0 16px 48px rgba(0,0,0,0.5)' }}>
+                                <div style={{ position: 'absolute', top: '110%', left: 0, zIndex: 200, background: 'var(--paper)', border: '1px solid var(--rule-strong)', borderRadius: 12, overflow: 'hidden', minWidth: 220, boxShadow: 'var(--shadow-pop)' }}>
                                     {GEMINI_MODELS.map(m => (
                                         <div key={m.id} onClick={() => { setModel(m); setShowModels(false); }}
-                                            style={{ padding: '10px 14px', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)', background: m.id === selectedModel.id ? 'rgba(34,211,238,0.08)' : 'transparent' }}>
+                                            style={{ padding: '10px 14px', cursor: 'pointer', borderBottom: '1px solid var(--rule)', background: m.id === selectedModel.id ? 'var(--paper-2)' : 'transparent' }}>
                                             <div style={{ fontSize: 12, fontWeight: 600 }}>{m.name}</div>
                                             <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>{m.desc}</div>
                                         </div>
@@ -125,7 +129,7 @@ export default function ChatPage({ selectedPlant, activeHourPoint, showToast }) 
 
                 {/* Plant context banner */}
                 {selectedPlant && (
-                    <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: '4px 8px', background: 'rgba(245,158,11,0.05)', borderRadius: 8, border: '1px solid rgba(245,158,11,0.15)' }}>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: '4px 8px', background: 'var(--sun-tint)', borderRadius: 8, border: '1px solid rgba(245,158,11,0.15)' }}>
                         🌡 Context: {selectedPlant.name} ({selectedPlant.capacityKw} kW)
                         {activeHourPoint && ` • ENN: ${activeHourPoint.predictedKw} kW @ ${activeHourPoint.timeLabel}`}
                     </div>
@@ -182,7 +186,7 @@ export default function ChatPage({ selectedPlant, activeHourPoint, showToast }) 
             </div>
 
             {/* Quick suggestion chips */}
-            <div style={{ padding: '6px 18px', display: 'flex', gap: 8, overflowX: 'auto', borderTop: '1px solid var(--border)', background: 'rgba(8,12,24,0.85)' }}>
+            <div style={{ padding: '6px 18px', display: 'flex', gap: 8, overflowX: 'auto', borderTop: '1px solid var(--border)', background: 'var(--paper-2)' }}>
                 {QUICK.map(q => (
                     <button key={q} className="chip" style={{ whiteSpace: 'nowrap', flexShrink: 0 }} onClick={() => sendMessage(q)}>{q}</button>
                 ))}
@@ -199,7 +203,7 @@ export default function ChatPage({ selectedPlant, activeHourPoint, showToast }) 
                     onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(input); } }}
                 />
                 <button className="send-btn" disabled={!input.trim() || isLoading} onClick={() => sendMessage(input)}>
-                    <Send size={16} color="#000" />
+                    <Send size={16} color="#fff" />
                 </button>
             </div>
         </div>

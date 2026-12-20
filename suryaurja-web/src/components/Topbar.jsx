@@ -1,224 +1,153 @@
-import { useState, useEffect } from 'react';
-import { ChevronDown, MapPin, CheckCircle, Sun, Activity, Zap, Edit3 } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { ChevronDown, Sun } from 'lucide-react';
+import ThemePicker from './ThemePicker';
 
 const PAGE_TITLES = {
     dashboard: 'Dashboard',
-    homesolar: 'Solar Calculator',
-    multiday:  '7-Day Forecast',
-    models:    'Model Evaluation',
-    alerts:    'Grid Alerts',
-    weather:   'Weather & Data Pipeline',
-    chat:      'AI Solar Assistant',
-    auth:      'Account',
+    homesolar: 'Solar calculator',
+    multiday: '7-day forecast',
+    models: 'Model evaluation',
+    alerts: 'Grid alerts',
+    weather: 'Weather and data',
+    chat: 'AI assistant',
+    auth: 'Account',
 };
 
 const PAGE_SUBTITLES = {
-    dashboard: 'Live plant overview & forecasting',
-    homesolar: 'Real-time weather-based energy prediction',
-    multiday:  'CNN-LSTM + ENN 7-day solar forecast',
-    models:    'Benchmarking & neural architecture',
-    alerts:    'Anomaly detection & grid monitoring',
-    weather:   'Meteorological pipeline & inference engine',
-    chat:      'Gemini-powered solar domain assistant',
-    auth:      'Firebase authentication & cloud sync',
+    dashboard: 'Today\u2019s output at the plant, hour by hour.',
+    homesolar: 'Estimate generation, savings and subsidy for a home system.',
+    multiday: 'Seven days of forecast from the CNN-LSTM + ENN model.',
+    models: 'How the hybrid model compares with simpler baselines.',
+    alerts: 'Deviations and grid events that need a decision.',
+    weather: 'Where the weather inputs come from, and what the model does with them.',
+    chat: 'Ask the Gemini-powered assistant about your plant and the forecast.',
+    auth: 'Sign in to sync plants and settings.',
 };
 
-export default function Topbar({ selectedPlant, plants, onSelectPlant, onUpdateCapacity, overview, isSynced, locationName, page }) {
-    const [showPlants, setShowPlants] = useState(false);
-    const [customKwInput, setCustomKwInput] = useState(String(selectedPlant.capacityKw));
+const NO_PLANT_TOOLS = new Set(['homesolar', 'auth']);
+
+export default function Topbar({ selectedPlant, plants, onSelectPlant, onUpdateCapacity, overview, page }) {
+    const [open, setOpen] = useState(false);
+    const [draft, setDraft] = useState(null); // text being typed; null means show the plant's capacity
+    const kwInput = draft ?? String(selectedPlant.capacityKw);
+    const wrapRef = useRef(null);
 
     useEffect(() => {
-        setCustomKwInput(String(selectedPlant.capacityKw));
-    }, [selectedPlant]);
+        if (!open) return undefined;
+        const onDown = (e) => { if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false); };
+        const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+        document.addEventListener('pointerdown', onDown);
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.removeEventListener('pointerdown', onDown);
+            document.removeEventListener('keydown', onKey);
+        };
+    }, [open]);
 
-    const handleCapacityChange = (val) => {
-        setCustomKwInput(val);
+    const changeKw = (val) => {
+        setDraft(val);
         const num = parseFloat(val);
-        if (!isNaN(num) && num > 0 && num <= 50000) {
-            onUpdateCapacity?.(num);
-        }
+        if (!isNaN(num) && num > 0 && num <= 50000) onUpdateCapacity?.(num);
     };
 
+    const showPlantTools = !NO_PLANT_TOOLS.has(page);
+
     return (
-        <div className="topbar">
-            {/* Left: breadcrumb + title */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 1 }}>
-                    <Sun size={12} color="var(--green-dark)" strokeWidth={2.5} />
-                    <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                        SuryaUrja
-                    </span>
-                    <span style={{ color: 'var(--border-strong)', fontSize: 10 }}>›</span>
-                    <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>{PAGE_TITLES[page] || 'Platform'}</span>
-                </div>
-                <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.2 }}>
-                    {PAGE_TITLES[page] || 'SuryaUrja Platform'}
-                </div>
-                <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 500 }}>
-                    {PAGE_SUBTITLES[page] || 'CNN-LSTM + ENN Solar Intelligence'}
-                </div>
+        <header className="page-head">
+            <div>
+                <h1 className="page-title">{PAGE_TITLES[page] || 'SuryaUrja'}</h1>
+                <p className="page-sub">{PAGE_SUBTITLES[page]}</p>
             </div>
 
-            {/* Location pill */}
-            <div style={{
-                display: 'flex', alignItems: 'center', gap: 6,
-                fontSize: 11, fontWeight: 600,
-                color: isSynced ? 'var(--green-dark)' : 'var(--text-muted)',
-                background: isSynced ? 'var(--green-dim)' : 'var(--bg-surface)',
-                padding: '5px 12px', borderRadius: 20,
-                border: `1px solid ${isSynced ? 'rgba(34,197,94,0.3)' : 'var(--border)'}`,
-                maxWidth: 200,
-            }}>
-                {isSynced
-                    ? <CheckCircle size={12} color="var(--green-dark)" strokeWidth={2.5} />
-                    : <MapPin size={12} color="var(--text-muted)" />
-                }
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {locationName}
-                </span>
-            </div>
+            <div className="page-tools">
+                <ThemePicker />
 
-            {/* Model accuracy */}
-            <div style={{
-                display: 'flex', alignItems: 'center', gap: 6,
-                background: 'rgba(15,37,87,0.06)', border: '1px solid rgba(15,37,87,0.12)',
-                borderRadius: 8, padding: '5px 12px',
-            }}>
-                <Activity size={11} color="var(--navy)" />
-                <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--navy)' }}>R² {overview.modelR2}</span>
-                <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 500 }}>MAE {overview.dayAheadMaeKw} kW</span>
-            </div>
+                {showPlantTools && (
+                    <>
+                        <span className="tool-chip" title="Model accuracy on the 646-day holdout set">
+                            R² <b>{overview.modelR2}</b>
+                            <span style={{ width: 1, height: 16, background: 'var(--rule)' }} />
+                            Error <b>{overview.dayAheadMaeKw} kW</b>
+                        </span>
 
-            {/* Real kW Capacity Keyboard Input Badge */}
-            <div style={{
-                display: 'flex', alignItems: 'center', gap: 4,
-                background: '#eaf6ee', border: '1px solid rgba(22,163,74,0.3)',
-                borderRadius: 8, padding: '3px 8px',
-            }} title="Directly edit Real Solar Plant Capacity (kW)">
-                <Zap size={12} color="#16a34a" />
-                <span style={{ fontSize: 10, fontWeight: 700, color: '#15803d' }}>kW:</span>
-                <input
-                    type="number"
-                    min="0.1"
-                    max="50000"
-                    step="0.5"
-                    value={customKwInput}
-                    onChange={(e) => handleCapacityChange(e.target.value)}
-                    style={{
-                        width: 55, border: 'none', background: 'transparent',
-                        fontWeight: 900, fontSize: 12, color: '#0f5132',
-                        outline: 'none', textAlign: 'center',
-                    }}
-                />
-            </div>
+                        <label className="tool-chip" title="Plant capacity in kW">
+                            Capacity
+                            <input
+                                type="number" min="0.1" max="50000" step="0.5"
+                                value={kwInput}
+                                onChange={(e) => changeKw(e.target.value)}
+                                onBlur={() => setDraft(null)}
+                                aria-label="Plant capacity in kilowatts"
+                            />
+                            kW
+                        </label>
 
-            {/* Plant selector */}
-            <div style={{ position: 'relative' }}>
-                <button
-                    style={{
-                        display: 'flex', alignItems: 'center', gap: 8,
-                        background: 'var(--navy)', color: '#fff',
-                        border: 'none', borderRadius: 8, padding: '7px 14px',
-                        cursor: 'pointer', fontSize: 12, fontWeight: 700,
-                        boxShadow: 'var(--shadow-sm)', transition: 'all 0.2s',
-                    }}
-                    onClick={() => setShowPlants(v => !v)}
-                    onMouseEnter={e => e.currentTarget.style.background = 'var(--navy-mid)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'var(--navy)'}
-                >
-                    <Sun size={13} strokeWidth={2.5} />
-                    <span style={{ maxWidth: 130, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {selectedPlant.name}
-                    </span>
-                    <ChevronDown size={12} />
-                </button>
-
-                {showPlants && (
-                    <div style={{
-                        position: 'absolute', top: 'calc(100% + 8px)', right: 0, zIndex: 200,
-                        background: '#fff', border: '1px solid var(--border)',
-                        borderRadius: 14, overflow: 'hidden', minWidth: 300,
-                        boxShadow: 'var(--shadow-xl)',
-                    }}>
-                        {/* Custom kW Section */}
-                        <div style={{ padding: '12px 16px', background: '#f8fbf9', borderBottom: '1px solid var(--border)' }}>
-                            <div style={{ fontSize: 10, fontWeight: 800, color: '#15803d', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
-                                <Zap size={11} /> Real Plant Capacity (Keyboard Input)
-                            </div>
-                            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                                <input
-                                    type="number"
-                                    min="0.1"
-                                    max="50000"
-                                    step="0.5"
-                                    value={customKwInput}
-                                    onChange={(e) => handleCapacityChange(e.target.value)}
-                                    placeholder="e.g. 200"
-                                    style={{
-                                        flex: 1, padding: '6px 10px', borderRadius: 8,
-                                        border: '1px solid rgba(22,163,74,0.4)', background: '#fff',
-                                        fontSize: 14, fontWeight: 800, color: '#0f5132', outline: 'none',
-                                    }}
-                                />
-                                <span style={{ fontSize: 12, fontWeight: 700, color: '#15803d' }}>kW</span>
-                            </div>
-
-                            {/* Preset Buttons */}
-                            <div style={{ display: 'flex', gap: 4, marginTop: 8, flexWrap: 'wrap' }}>
-                                {[50, 100, 200, 500, 1000].map(kw => (
-                                    <button
-                                        key={kw}
-                                        type="button"
-                                        onClick={() => handleCapacityChange(String(kw))}
-                                        style={{
-                                            background: Number(customKwInput) === kw ? '#dcfce7' : '#fff',
-                                            border: `1px solid ${Number(customKwInput) === kw ? '#16a34a' : '#d4ebd9'}`,
-                                            color: Number(customKwInput) === kw ? '#15803d' : '#537359',
-                                            padding: '2px 8px', borderRadius: 6, fontSize: 10, fontWeight: 700, cursor: 'pointer',
-                                        }}
-                                    >
-                                        {kw} kW
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Preset Plants List */}
-                        <div style={{ padding: '10px 16px', borderBottom: '1px solid var(--border)', fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                            Select Preset Solar Plant
-                        </div>
-                        {plants.map(p => (
-                            <div
-                                key={p.id}
-                                onClick={() => {
-                                    onSelectPlant(p);
-                                    setCustomKwInput(String(p.capacityKw));
-                                    setShowPlants(false);
-                                }}
-                                style={{
-                                    padding: '11px 16px', cursor: 'pointer', transition: 'background 0.15s',
-                                    background: p.id === selectedPlant.id ? 'rgba(15,37,87,0.05)' : 'transparent',
-                                    borderBottom: '1px solid var(--border)',
-                                    borderLeft: p.id === selectedPlant.id ? '3px solid var(--navy)' : '3px solid transparent',
-                                }}
-                                onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-surface)'}
-                                onMouseLeave={e => e.currentTarget.style.background = p.id === selectedPlant.id ? 'rgba(15,37,87,0.05)' : 'transparent'}
+                        <div className="pop-wrap" ref={wrapRef}>
+                            <button
+                                type="button"
+                                className="tool-chip tool-btn"
+                                aria-haspopup="true"
+                                aria-expanded={open}
+                                onClick={() => setOpen(v => !v)}
                             >
-                                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>{p.name}</div>
-                                <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 3, fontWeight: 500 }}>
-                                    {p.capacityKw} kW · {p.panelType} · {p.location}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </div>
+                                <Sun size={15} strokeWidth={2.2} color="var(--sun-deep)" />
+                                <b style={{ maxWidth: 170, overflow: 'hidden', textOverflow: 'ellipsis' }}>{selectedPlant.name}</b>
+                                <ChevronDown size={14} />
+                            </button>
 
-            {/* Live indicator */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span className="dot-live" />
-                <span style={{ fontSize: 11, color: 'var(--green-dark)', fontWeight: 700 }}>LIVE</span>
+                            {open && (
+                                <div className="menu" role="menu">
+                                    <div className="menu-head">Set capacity</div>
+                                    <div className="kw-row">
+                                        <input
+                                            className="text-input"
+                                            type="number" min="0.1" max="50000" step="0.5"
+                                            value={kwInput}
+                                            onChange={(e) => changeKw(e.target.value)}
+                                            onBlur={() => setDraft(null)}
+                                            placeholder="e.g. 200"
+                                            aria-label="Capacity in kilowatts"
+                                        />
+                                        <span style={{ fontWeight: 600 }}>kW</span>
+                                    </div>
+                                    <div className="kw-presets">
+                                        {[50, 100, 200, 500, 1000].map(kw => (
+                                            <button
+                                                key={kw}
+                                                type="button"
+                                                className={`chip ${Number(kwInput) === kw ? 'active-navy' : ''}`}
+                                                onClick={() => { changeKw(String(kw)); setDraft(null); }}
+                                            >
+                                                {kw} kW
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    <div className="menu-head" style={{ borderTop: '1px solid var(--rule)' }}>Switch plant</div>
+                                    {plants.map(p => (
+                                        <button
+                                            key={p.id}
+                                            type="button"
+                                            role="menuitem"
+                                            className={`menu-item ${p.id === selectedPlant.id ? 'on' : ''}`}
+                                            onClick={() => {
+                                                onSelectPlant(p);
+                                                setDraft(null);
+                                                setOpen(false);
+                                            }}
+                                        >
+                                            <b>{p.name}</b>
+                                            <span>{p.capacityKw} kW, {p.panelType}, {p.location}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </>
+                )}
+
+                <span className="live"><i className="dot-live" /> Live</span>
             </div>
-        </div>
+        </header>
     );
 }
